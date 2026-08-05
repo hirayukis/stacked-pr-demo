@@ -8,22 +8,23 @@ app.use(express.static("public"));
 const searchRouter = require("./routes/search");
 app.use("/api/products/search", searchRouter);
 
-// モックAIチャット（初期状態: ランダム固定返答）
-const MOCK_REPLIES = [
-  "Wireless Headphones はいかがでしょうか？音質抜群です。",
-  "Ergonomic Chair が今月の人気商品です。",
-  "Running Shoes は毎日のトレーニングに最適ですよ。",
-  "Smart Coffee Maker は3分で淹れられます！",
-];
+const { searchProducts } = require("./data/products");
 
 app.post("/api/chat", (req, res) => {
   const { message } = req.body;
   if (!message?.trim()) {
     return res.status(400).json({ error: "message is required" });
   }
-  // TODO: 実データで応答するよう後のレイヤーで置き換え
-  const reply = MOCK_REPLIES[Math.floor(Math.random() * MOCK_REPLIES.length)];
-  res.json({ reply });
+
+  // 実データで検索して応答を組み立てる
+  const results = searchProducts(message);
+  const reply =
+    results.length > 0
+      ? `「${results[0].name}」(¥${results[0].price.toLocaleString()}) はいかがでしょうか？` +
+        (results.length > 1 ? `他に ${results.length - 1} 件見つかりました。` : "")
+      : "ご希望に合う商品が見つかりませんでした。別のキーワードをお試しください。";
+
+  res.json({ reply, results });
 });
 
 app.listen(3000, () => console.log("http://localhost:3000"));
