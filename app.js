@@ -4,8 +4,9 @@ const app = express();
 app.use(express.json());
 app.use(express.static("public"));
 
-// TODO: 商品検索APIはここに追加予定
-// GET /api/products/search?q=...
+// 商品検索API: GET /api/products/search?q=...
+const searchRouter = require("./routes/search");
+app.use("/api/products/search", searchRouter);
 
 // モックAIチャット（初期状態: ランダム固定返答）
 const MOCK_REPLIES = [
