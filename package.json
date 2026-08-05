@@ -1,12 +1,10 @@
 {
   "name": "stacked-pr-demo",
   "version": "1.0.0",
-  "description": "",
+  "description": "Stacked Pull Requests demo \u2014 shopping assistant",
   "main": "index.js",
   "scripts": {
-    "start": "ts-node src/server.ts",
-    "build": "tsc",
-    "test": "jest"
+    "start": "node app.js"
   },
   "repository": {
     "type": "git",
@@ -23,15 +21,5 @@
   "dependencies": {
     "express": "^5.2.1"
   },
-  "devDependencies": {
-    "@types/express": "^5.0.6",
-    "@types/jest": "^30.0.0",
-    "@types/node": "^26.1.2",
-    "@types/supertest": "^7.2.1",
-    "jest": "^30.4.2",
-    "supertest": "^7.2.2",
-    "ts-jest": "^29.4.12",
-    "ts-node": "^10.9.2",
-    "typescript": "^5.9.3"
-  }
+  "devDependencies": {}
 }

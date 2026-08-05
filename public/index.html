@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <title>Shopping Assistant</title>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <div class="container">
+    <h1>🛍️ Shopping Assistant</h1>
+
+    <!-- 商品一覧（初期状態: ハードコード） -->
+    <section class="featured">
+      <h2>おすすめ商品</h2>
+      <div class="product-grid">
+        <div class="product-card"><span class="icon">🎧</span><p>Wireless Headphones</p><p class="price">¥12,800</p></div>
+        <div class="product-card"><span class="icon">🪑</span><p>Ergonomic Chair</p><p class="price">¥45,000</p></div>
+        <div class="product-card"><span class="icon">👟</span><p>Running Shoes</p><p class="price">¥8,500</p></div>
+        <div class="product-card"><span class="icon">☕</span><p>Smart Coffee Maker</p><p class="price">¥19,800</p></div>
+      </div>
+    </section>
+
+    <!-- チャット -->
+    <section>
+      <h2>アシスタントに相談</h2>
+      <div class="chat-window" id="chat-window">
+        <div class="msg assistant">何かお探しですか？お気軽にどうぞ！</div>
+      </div>
+      <form id="chat-form">
+        <input id="chat-input" type="text" placeholder="例: 1万円以内のヘッドホンを探してます" autocomplete="off" />
+        <button type="submit">送信</button>
+      </form>
+
+      <!-- TODO: 商品検索結果エリア（L4で追加） -->
+    </section>
+  </div>
+  <script src="/app.js"></script>
+</body>
+</html>
