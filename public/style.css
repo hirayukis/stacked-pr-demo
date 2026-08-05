@@ -22,3 +22,12 @@ section { margin-bottom: 2rem; }
 #chat-form button:disabled { background: #8c959f; cursor: not-allowed; }
 
 /* TODO: 検索結果スタイル（L4で追加） */
+.search-results { margin-top: 1rem; }
+.search-results h3 { font-size: 0.9rem; color: #57606a; margin-bottom: 0.75rem; }
+.result-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 0.75rem; }
+.result-card { background: white; border: 1px solid #0969da; border-radius: 8px; padding: 0.75rem; text-align: center; font-size: 0.85rem; }
+.result-card .icon { font-size: 1.8rem; }
+.result-card .name { font-weight: 600; margin: 0.25rem 0; }
+.result-card .price { color: #0969da; }
+.empty-state { color: #57606a; font-size: 0.9rem; padding: 0.5rem 0; }
+.loading { color: #57606a; font-size: 0.9rem; padding: 0.5rem 0; }
