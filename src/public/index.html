@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shopping Assistant</title>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>🛍️ Shopping Assistant</h1>
+      <p class="subtitle">Ask me anything about our products</p>
+    </header>
+
+    <!-- Featured products — hardcoded, scattered across HTML (initial state) -->
+    <section class="featured">
+      <h2>Featured Products</h2>
+      <div class="product-grid">
+        <div class="product-card">
+          <div class="product-img">🎧</div>
+          <h3>Wireless Headphones</h3>
+          <p class="price">¥12,800</p>
+        </div>
+        <div class="product-card">
+          <div class="product-img">🪑</div>
+          <h3>Ergonomic Chair</h3>
+          <p class="price">¥45,000</p>
+        </div>
+        <div class="product-card">
+          <div class="product-img">👟</div>
+          <h3>Running Shoes</h3>
+          <p class="price">¥8,500</p>
+        </div>
+        <div class="product-card">
+          <div class="product-img">☕</div>
+          <h3>Smart Coffee Maker</h3>
+          <p class="price">¥19,800</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Chat interface -->
+    <section class="chat-section">
+      <h2>Ask the Assistant</h2>
+      <div class="chat-window" id="chat-window">
+        <div class="message assistant">
+          Hi! I'm your shopping assistant. What are you looking for today?
+        </div>
+      </div>
+      <form class="chat-form" id="chat-form">
+        <input
+          type="text"
+          id="chat-input"
+          placeholder="e.g. I need headphones under ¥15,000"
+          autocomplete="off"
+        />
+        <button type="submit">Send</button>
+      </form>
+    </section>
+  </div>
+  <script src="/app.js"></script>
+</body>
+</html>
