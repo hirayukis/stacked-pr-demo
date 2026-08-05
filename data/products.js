@@ -10,9 +10,10 @@ const PRODUCTS = [
   { id: 8, name: "Electric Kettle",       category: "kitchen",   price: 4500,  emoji: "🫖" },
 ];
 
-// 商品名・カテゴリをキーワードで絞り込む
+// 商品名・カテゴリをキーワードで絞り込む（空クエリは空配列を返す）
 function searchProducts(query) {
-  const q = query.toLowerCase();
+  const q = query.toLowerCase().trim();
+  if (!q) return [];
   return PRODUCTS.filter(
     (p) => p.name.toLowerCase().includes(q) || p.category.includes(q)
   );
